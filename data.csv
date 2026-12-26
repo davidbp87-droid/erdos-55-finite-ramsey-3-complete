@@ -1,0 +1,10 @@
+M,a3_M,witness_A,lower_bound_certificate
+1-12,M,"[1..M]","brute force all A for M<=10; CEGAR infeasible (11,3,10) and (12,3,11)"
+13,13,"[1..13] covers 13",CEGAR infeasible M=13 k=12
+14,14,"[1..14] covers 14",CEGAR infeasible M=14 k=13
+15,15,"[1..15] covers 15",CEGAR infeasible M=15 k=14
+16,16,"[1..16] covers 16",CEGAR infeasible M=16 k=15
+17,17,"[1..17] covers 17",CEGAR infeasible M=17 k=16
+18,18,"[1..18] covers 18",CEGAR infeasible M=18 k=17
+19,19,"[1..19] covers 19",CEGAR infeasible M=19 k=18
+20,20,"[1..20] covers 20",CEGAR infeasible M=20 k=19
