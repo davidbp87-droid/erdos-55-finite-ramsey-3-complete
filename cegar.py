@@ -51,9 +51,15 @@ def feasible(M,r,k,iters=80):
         for i,entries in enumerate(rows):
             for j,v in entries: mat[i,j]=v
         res=milp(np.zeros(n),integrality=np.ones(n),bounds=Bounds(0,1),
-                 constraints=LinearConstraint(csr_matrix(mat),lb,ub),options={'time_limit':90})
-        if not res.success:
-            print(f"INFEASIBLE M={M} r={r} k={k} iter={it} cuts={len(cuts)} aux={naux}",flush=True);return None
+                 constraints=LinearConstraint(csr_matrix(mat),lb,ub),options={'time_limit':300})
+        if res.status==2:  # HiGHS/scipy status 2 = proven infeasible ONLY
+            print(f"INFEASIBLE M={M} r={r} k={k} iter={it} cuts={len(cuts)} aux={naux} status=2",flush=True);return None
+        if res.status!=0 or res.x is None:
+            # A time/iteration limit (status 1) or any other non-optimal
+            # status is UNKNOWN, never infeasibility. (Correction
+            # 2026-12-27: the previous version treated every non-success,
+            # including a solver time limit, as infeasible.)
+            print(f"UNKNOWN M={M} r={r} k={k} iter={it} cuts={len(cuts)} aux={naux} status={res.status} message={res.message}",flush=True);return 'UNKNOWN'
         A=[a+1 for a in range(M) if res.x[a]>0.5]
         b=bad(A,r,M)
         print(f"iter={it} A={A} bad={len(b)} cuts={len(cuts)}",flush=True)
@@ -72,6 +78,6 @@ def feasible(M,r,k,iters=80):
                 if cut and len(cut)<=3000:
                     cuts.append(cut);added+=1
         print(f"  added {added} cuts",flush=True)
-    print("MAXITER");return None
+    print("UNKNOWN MAXITER");return 'UNKNOWN'
 if __name__=='__main__':
     feasible(int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]))

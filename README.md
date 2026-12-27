@@ -84,3 +84,18 @@ Clean-copy run: PASS.
 - AI disclosure: produced with AI assistance, Muse (Meta) Spark 1.3.
   David Balsa authorized this work and did not personally check the
   mathematics. Not peer reviewed.
+
+## Correction and reviewer note (Erdős Problem a Day review, 2026-12-27, submission m5t0k1: VERIFIED)
+
+(1) Code correction: `cegar.py` previously treated every non-success
+HiGHS result, including a solver time limit, as infeasibility — the bug
+that refuted the companion #54 table. It now accepts only HiGHS/scipy
+status 2 as infeasible; any other non-optimal status is reported as
+UNKNOWN (and `run.sh` fails unless every threshold prints INFEASIBLE).
+(2) Reviewer extension, cited not claimed: the reviewer states
+a₃(M) = M holds exactly for M ≤ 41, with a₃(42) = 41, via: x must lie in
+A whenever {1..x−1} has a 3-colouring avoiding x as a one-colour sum,
+so one SAT call per x replaces the CEGAR runs; the upper bound is from
+one-element sums. That extension to M = 41/42 is the reviewer's
+(2026-12-27) and is not claimed as computed here; this package's own
+claim remains M ≤ 20. Still finite/partial, no prize.
